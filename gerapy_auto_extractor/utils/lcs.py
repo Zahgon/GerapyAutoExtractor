@@ -18,8 +18,4 @@ def lcs_of_list(*args):
     :param args:
     :return:
     """
-    if len(args) == 2:
-        return lcs_of_2(args[0], args[1])
-    first = args[0]
-    remains = args[1:]
-    return lcs_of_2(first, lcs_of_list(*remains))
+    pass

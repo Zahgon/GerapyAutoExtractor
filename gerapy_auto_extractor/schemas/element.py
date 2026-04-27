@@ -41,10 +41,7 @@ class Element(HtmlElement):
         get id by hashed element
         :return:
         """
-        if self._id is not None:
-            return self._id
-        self._id = hash(self)
-        return self._id
+        pass
     
     @property
     def nth(self):
@@ -52,7 +49,7 @@ class Element(HtmlElement):
         get nth index of this element in parent element
         :return:
         """
-        return len(list(self.itersiblings(preceding=True))) + 1
+        pass
     
     
     @property
@@ -61,11 +58,7 @@ class Element(HtmlElement):
         get alias of element, using all attributes to construct it.
         :return: string
         """
-        if self._alias is not None:
-            return self._alias
-        from gerapy_auto_extractor.utils.element import alias
-        self._alias = alias(self)
-        return self._alias
+        pass
     
     @property
     def selector(self):
@@ -73,11 +66,7 @@ class Element(HtmlElement):
         get id by hashed element
         :return:
         """
-        if self._selector is not None:
-            return self._selector
-        from gerapy_auto_extractor.utils.element import selector
-        self._selector = selector(self)
-        return self._selector
+        pass
     
     @property
     def children(self):
@@ -97,11 +86,7 @@ class Element(HtmlElement):
         get siblings of this element
         :return: 
         """
-        if self._siblings is not None:
-            return self._siblings
-        from gerapy_auto_extractor.utils.element import siblings
-        self._siblings = list(siblings(self))
-        return self._siblings
+        pass
     
     @property
     def descendants(self):
@@ -121,14 +106,7 @@ class Element(HtmlElement):
         get id by hashed element
         :return:
         """
-        if self._parent_selector is not None:
-            return self._parent_selector
-        from gerapy_auto_extractor.utils.element import selector, parent
-        # TODO: change parent(self) to self.parent
-        p = parent(self)
-        if p is not None:
-            self._parent_selector = selector(p)
-        return self._parent_selector
+        pass
     
     @property
     def tag_name(self):
@@ -136,10 +114,7 @@ class Element(HtmlElement):
         return tag name
         :return:
         """
-        if self._tag_name:
-            return self._tag_name
-        self._tag_name = self.tag
-        return self._tag_name
+        pass
     
     @property
     def text(self):
@@ -147,11 +122,7 @@ class Element(HtmlElement):
         get text of element
         :return:
         """
-        if self._text is not None:
-            return self._text
-        from gerapy_auto_extractor.utils.element import text
-        self._text = text(self)
-        return self._text
+        pass
     
     @property
     def string(self):
@@ -159,7 +130,7 @@ class Element(HtmlElement):
         return string of element
         :return:
         """
-        return etree.tostring(self, pretty_print=True, encoding="utf-8", method='html').decode('utf-8')
+        pass
     
     @property
     def path(self):
@@ -167,11 +138,7 @@ class Element(HtmlElement):
         get tag path using external path function
         :return:
         """
-        if self._path is not None:
-            return self._path
-        from gerapy_auto_extractor.utils.element import path
-        self._path = path(self)
-        return self._path
+        pass
     
     @property
     def path_raw(self):
@@ -179,11 +146,7 @@ class Element(HtmlElement):
         get tag raw path using external path raw function
         :return:
         """
-        if self._path_raw is not None:
-            return self._path_raw
-        from gerapy_auto_extractor.utils.element import path_raw
-        self._path_raw = path_raw(self)
-        return self._path_raw
+        pass
     
     @property
     def number_of_char(self):
@@ -251,10 +214,7 @@ class Element(HtmlElement):
         get children number
         :return:
         """
-        if self._number_of_children is not None:
-            return self._number_of_children
-        self._number_of_children = len(list(self.children))
-        return self._number_of_children
+        pass
     
     @property
     def number_of_siblings(self):
@@ -262,10 +222,7 @@ class Element(HtmlElement):
         get number of siblings
         :return:
         """
-        if self._number_of_siblings is not None:
-            return self._number_of_siblings
-        self._number_of_siblings = len(list(self.siblings))
-        return self._number_of_siblings
+        pass
     
     @property
     def number_of_descendants(self):
@@ -273,11 +230,7 @@ class Element(HtmlElement):
         get number of descendants
         :return:
         """
-        if self._number_of_descendants is not None:
-            return self._number_of_descendants
-        from gerapy_auto_extractor.utils.element import number_of_descendants
-        self._number_of_descendants = len(list(self.descendants))
-        return self._number_of_descendants
+        pass
     
     @property
     def density_of_punctuation(self):
@@ -309,11 +262,7 @@ class Element(HtmlElement):
         get similarity with siblings
         :return:
         """
-        if self._similarity_with_siblings is not None:
-            return self._similarity_with_siblings
-        from gerapy_auto_extractor.utils.element import similarity_with_siblings
-        self._similarity_with_siblings = similarity_with_siblings(self)
-        return self._similarity_with_siblings
+        pass
     
     @property
     def a_descendants(self):
@@ -321,11 +270,7 @@ class Element(HtmlElement):
         get linked descendants
         :return:
         """
-        if self._a_descendants is not None:
-            return self._a_descendants
-        from gerapy_auto_extractor.utils.element import a_descendants
-        self._a_descendants = a_descendants(self)
-        return self._a_descendants
+        pass
     
     @property
     def a_descendants_group(self):
@@ -333,11 +278,7 @@ class Element(HtmlElement):
         get linked descendants group
         :return:
         """
-        if self._a_descendants_group is not None:
-            return self._a_descendants_group
-        from gerapy_auto_extractor.utils.element import a_descendants_group
-        self._a_descendants_group = a_descendants_group(self)
-        return self._a_descendants_group
+        pass
     
     @property
     def a_descendants_group_text_length(self):
@@ -345,18 +286,7 @@ class Element(HtmlElement):
         grouped linked text length
         :return:
         """
-        if self._a_descendants_group_text_length is not None:
-            return self._a_descendants_group_text_length
-        result = {}
-        from gerapy_auto_extractor.utils.element import text
-        for path, elements in self.a_descendants_group.items():
-            lengths = []
-            for element in elements:
-                # TODO: convert len(text(element)) to element.number_of_char
-                lengths.append(len(text(element)))
-            mean_length = mean(lengths) if len(lengths) else 0
-            result[path] = mean_length
-        return result
+        pass
     
     @property
     def a_descendants_group_text_min_length(self):
@@ -364,11 +294,7 @@ class Element(HtmlElement):
         get grouped linked text min length
         :return:
         """
-        if self._a_descendants_group_text_min_length is not None:
-            return self._a_descendants_group_text_min_length
-        values = self.a_descendants_group_text_length.values()
-        self._a_descendants_group_text_min_length = min(values) if values else 0
-        return self._a_descendants_group_text_min_length
+        pass
     
     @property
     def a_descendants_group_text_max_length(self):
@@ -376,11 +302,7 @@ class Element(HtmlElement):
         get grouped linked text max length
         :return:
         """
-        if self._a_descendants_group_text_max_length is not None:
-            return self._a_descendants_group_text_max_length
-        values = self.a_descendants_group_text_length.values()
-        self._a_descendants_group_text_max_length = max(values) if values else 0
-        return self._a_descendants_group_text_max_length
+        pass
     
     @property
     def a_descendants_group_text_avg_length(self):
@@ -388,11 +310,7 @@ class Element(HtmlElement):
         get grouped linked text avg length
         :return:
         """
-        if self._a_descendants_group_text_max_length is not None:
-            return self._a_descendants_group_text_max_length
-        values = self.a_descendants_group_text_length.values()
-        self._a_descendants_group_text_max_length = max(values) if values else 0
-        return self._a_descendants_group_text_max_length
+        pass
     
     def __str__(self):
         """

@@ -18,10 +18,7 @@ class BaseExtractor(object):
         :param limit:
         :return:
         """
-        result = etree.tostring(element, pretty_print=True, encoding="utf-8", method='html').decode('utf-8')
-        if limit:
-            return result[:limit]
-        return result
+        pass
     
     def process(self, element: Element):
         """

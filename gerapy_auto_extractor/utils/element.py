@@ -74,12 +74,7 @@ def selector(element: Element):
     :param element:
     :return:
     """
-    if element is None:
-        return ''
-    p = parent(element)
-    if p is not None:
-        return selector(p) + '>' + alias(element)
-    return element.alias
+    pass
 
 
 def path_raw(element: Element):
@@ -89,12 +84,7 @@ def path_raw(element: Element):
     :param element:
     :return:
     """
-    if element is None:
-        return ''
-    p = parent(element)
-    if p is not None:
-        return path_raw(p) + '/' + element.tag
-    return element.tag
+    pass
 
 
 def path(element: Element):
@@ -104,13 +94,7 @@ def path(element: Element):
     :param element:
     :return:
     """
-    if element is None:
-        return ''
-    result = path_raw(element)
-    # get nth-child
-    nth = len(list(element.itersiblings(preceding=True))) + 1
-    result += f':nth-child({nth})'
-    return result
+    pass
 
 
 def a_descendants(element: Element):
@@ -119,13 +103,7 @@ def a_descendants(element: Element):
     :param element:
     :return:
     """
-    if element is None:
-        return []
-    descendants = []
-    for descendant in element.xpath('.//a'):
-        descendant.__class__ = Element
-        descendants.append(descendant)
-    return descendants
+    pass
 
 
 def a_descendants_group(element: Element):
@@ -134,11 +112,7 @@ def a_descendants_group(element: Element):
     :param element:
     :return:
     """
-    result = defaultdict(list)
-    for linked_descendant in element.a_descendants:
-        p = linked_descendant.path_raw
-        result[p].append(linked_descendant)
-    return result
+    pass
 
 
 def parent(element: Element):
@@ -147,12 +121,7 @@ def parent(element: Element):
     :param element:
     :return:
     """
-    if element is None:
-        return None
-    parent = element.getparent()
-    if isinstance(parent, ModuleType):
-        parent.__class__ = Element
-    return parent
+    pass
 
 
 def children(element: Element, including=False):
@@ -179,18 +148,7 @@ def siblings(element: Element, including=False):
     :param including: include current element or not
     :return:
     """
-    if element is None:
-        return []
-    if including:
-        yield element
-    for sibling in element.itersiblings(preceding=True):
-        if isinstance(sibling, HtmlElement):
-            sibling.__class__ = Element
-            yield sibling
-    for sibling in element.itersiblings(preceding=False):
-        if isinstance(sibling, HtmlElement):
-            sibling.__class__ = Element
-            yield sibling
+    pass
 
 
 def descendants(element: Element, including=False):
@@ -216,21 +174,7 @@ def alias(element: Element):
     :param element:
     :return:
     """
-    if element is None:
-        return ''
-    tag = element.tag
-    # skip nth-child
-    if tag in ['html', 'body']:
-        return tag
-    attribs = [tag]
-    for k, v in element.attrib.items():
-        k, v = re.sub(r'\s*', '', k), re.sub(r'\s*', '', v)
-        attribs.append(f'[{k}="{v}"]' if v else f'[{k}]')
-    result = ''.join(attribs)
-    # get nth-child
-    nth = len(list(element.itersiblings(preceding=True))) + 1
-    result += f':nth-child({nth})'
-    return result
+    pass
 
 
 def children_of_head(element: Element):
@@ -239,14 +183,7 @@ def children_of_head(element: Element):
     :param element:
     :return:
     """
-    if element is None:
-        return []
-    body_xpath = '//head'
-    body_element = element.xpath(body_xpath)
-    if body_element:
-        body_element.__class__ = Element
-        return descendants(body_element, True)
-    return []
+    pass
 
 
 def descendants_of_body(element: Element):
@@ -271,11 +208,7 @@ def text(element: Element):
     :param element:
     :return:
     """
-    if element is None:
-        return 0
-    text = ''.join(element.xpath('.//text()'))
-    text = re.sub(r'\s*', '', text, flags=re.S)
-    return text
+    pass
 
 
 def text_len(element: Element, xpath):
@@ -337,9 +270,7 @@ def number_of_a_char_log10(element: Element):
     :param element:
     :return: length
     """
-    if element is None:
-        return 0
-    return np.log10(number_of_a_char(element) + 1)
+    pass
 
 
 def number_of_p_children(element: Element):
@@ -370,9 +301,7 @@ def number_of_p_descendants_log10(element: Element):
     :param element:
     :return:
     """
-    if element is None:
-        return 0
-    return np.log10(number_of_p_descendants(element))
+    pass
 
 
 def number_of_a_descendants(element: Element):
@@ -406,10 +335,7 @@ def number_of_descendants(element: Element):
     :param element:
     :return:
     """
-    if element is None:
-        return 0
-    # return len(element.xpath('.//*'))
-    return len(list(descendants(element, including=False)))
+    pass
 
 
 def number_of_siblings(element: Element):
@@ -418,9 +344,7 @@ def number_of_siblings(element: Element):
     :param element:
     :return:
     """
-    if element is None:
-        return 0
-    return len(list(siblings(element, including=False)))
+    pass
 
 
 def number_of_clusters(element: Element, tags=None):
@@ -463,9 +387,7 @@ def number_of_children(element: Element):
     :param element:
     :return:
     """
-    if element is None:
-        return 0
-    return len(list(children(element)))
+    pass
 
 
 def density_of_text(element: Element):
@@ -505,10 +427,7 @@ def similarity_with_element(element1: Element, element2: Element):
     :param element2:
     :return:
     """
-    alias1 = element1.alias
-    alias2 = element2.alias
-    # TODO: use better metrics to compare the two elements
-    return similarity(alias1, alias2)
+    pass
 
 
 def similarity_with_siblings(element: Element):
@@ -517,10 +436,4 @@ def similarity_with_siblings(element: Element):
     :param element:
     :return:
     """
-    scores = []
-    for sibling in siblings(element):
-        # TODO: maybe compare all children not only alias
-        scores.append(similarity_with_element(element, sibling))
-    if not scores:
-        return 0
-    return np.mean(scores)
+    pass

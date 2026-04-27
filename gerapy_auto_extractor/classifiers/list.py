@@ -59,8 +59,7 @@ class ListClassifier(BaseClassifier):
         :param element:
         :return:
         """
-        tags = ['div', 'li', 'ul']
-        return number_of_clusters(element, tags=tags)
+        pass
     
     def _similarity_of_title(self, element: Element):
         """
@@ -68,21 +67,7 @@ class ListClassifier(BaseClassifier):
         :param element:
         :return:
         """
-        _title_extract_by_title = self.title_extractor.extract_by_title(element)
-        _title_extract_by_meta = self.title_extractor.extract_by_meta(element)
-        _title_extract_by_h = self.title_extractor.extract_by_h(element)
-        
-        _title_target = None
-        if _title_extract_by_meta:
-            _title_target = _title_extract_by_meta
-        elif _title_extract_by_h:
-            _title_target = _title_extract_by_h
-        
-        if not _title_target:
-            return 2
-        if not _title_extract_by_title:
-            return 3
-        return similarity1(_title_target, _title_extract_by_title)
+        pass
     
     def _has_datetime_mata(self, element: Element):
         """
@@ -90,11 +75,7 @@ class ListClassifier(BaseClassifier):
         :param element:
         :return:
         """
-        for xpath in DATETIME_METAS:
-            datetime = element.xpath(xpath)
-            if datetime:
-                return True
-        return False
+        pass
     
     def _max_number_of_p_children(self, element: Element):
         """
@@ -102,11 +83,7 @@ class ListClassifier(BaseClassifier):
         :param element:
         :return:
         """
-        _number_of_p_children_list = []
-        for descendant in element.descendants:
-            _number_of_p_children = number_of_p_children(descendant)
-            _number_of_p_children_list.append(_number_of_p_children)
-        return max(_number_of_p_children_list)
+        pass
     
     def _max_density_of_text(self, element: Element):
         """
@@ -114,11 +91,7 @@ class ListClassifier(BaseClassifier):
         :param element:
         :return:
         """
-        _density_of_text_list = []
-        for descendant in element.descendants:
-            _density_of_text = density_of_text(descendant)
-            _density_of_text_list.append(_density_of_text)
-        return np.max(_density_of_text_list)
+        pass
     
     def _rate_of_a_char(self, element: Element):
         """
@@ -126,11 +99,7 @@ class ListClassifier(BaseClassifier):
         :param element:
         :return:
         """
-        _number_of_a_char = number_of_a_char(element)
-        _number_of_char = number_of_char(element)
-        if _number_of_char == 0:
-            return 0
-        return _number_of_a_char / _number_of_char
+        pass
     
     def _number_of_char_log10(self, element: Element):
         """
@@ -138,9 +107,7 @@ class ListClassifier(BaseClassifier):
         :param element:
         :return:
         """
-        if element is None:
-            return 0
-        return np.log10(number_of_char(element) + 1)
+        pass
     
     def _number_of_a_char_log10(self, element: Element):
         """
@@ -148,9 +115,7 @@ class ListClassifier(BaseClassifier):
         :param element:
         :return:
         """
-        if element is None:
-            return 0
-        return np.log10(number_of_a_char(element) + 1)
+        pass
     
     def features_to_list(self, features: dict):
         """
@@ -196,52 +161,7 @@ class ListClassifier(BaseClassifier):
         build dataset
         :return:
         """
-        list_file_paths = list(glob(f'{DATASETS_LIST_DIR}/*.html'))
-        detail_file_paths = list(glob(f'{DATASETS_DETAIL_DIR}/*.html'))
-        
-        x_data, y_data = [], []
-        
-        for index, list_file_path in enumerate(list_file_paths):
-            logger.log('inspect', f'list_file_path {list_file_path}')
-            element = file2element(list_file_path)
-            if element is None:
-                continue
-            preprocess4list_classifier(element)
-            x = self.features_to_list(self.features(element))
-            x_data.append(x)
-            y_data.append(1)
-        
-        for index, detail_file_path in enumerate(detail_file_paths):
-            logger.log('inspect', f'detail_file_path {detail_file_path}')
-            element = file2element(detail_file_path)
-            if element is None:
-                continue
-            preprocess4list_classifier(element)
-            x = self.features_to_list(self.features(element))
-            x_data.append(x)
-            y_data.append(0)
-        
-        # preprocess data
-        ss = StandardScaler()
-        x_data = ss.fit_transform(x_data)
-        joblib.dump(ss, self.scaler_path)
-        x_train, x_test, y_train, y_test = train_test_split(x_data, y_data, test_size=0.2, random_state=5)
-        
-        # set up grid search
-        c_range = np.logspace(-5, 20, 5, base=2)
-        gamma_range = np.logspace(-9, 10, 5, base=2)
-        param_grid = [
-            {'kernel': ['rbf'], 'C': c_range, 'gamma': gamma_range},
-            {'kernel': ['linear'], 'C': c_range},
-        ]
-        grid = GridSearchCV(SVC(probability=True), param_grid, cv=5, verbose=10, n_jobs=-1)
-        clf = grid.fit(x_train, y_train)
-        y_true, y_pred = y_test, clf.predict(x_test)
-        logger.log('inspect', f'\n{classification_report(y_true, y_pred)}')
-        score = grid.score(x_test, y_test)
-        logger.log('inspect', f'test accuracy {score}')
-        # save model
-        joblib.dump(grid.best_estimator_, self.model_path)
+        pass
 
 
 list_classifier = ListClassifier()
